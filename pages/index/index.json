@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "top-bar": "/components/top-bar/top-bar",
+    "function-grid": "/components/function-grid/function-grid"
+  },
+  "navigationBarTitleText": "红色乡村"
+}

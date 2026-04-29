@@ -1,0 +1,242 @@
+<view class="page">
+  <top-bar title="我的" />
+
+  <view class="user-header">
+    <image class="user-avatar" src="https://api.dicebear.com/7.x/initials/svg?seed={{userInfo.nickName || '游客'}}" mode="aspectFit" />
+    <text class="user-name">{{isAuthenticated ? (userInfo.nickName || '微信用户') : '游客浏览中'}}</text>
+    <text class="user-role">{{isAuthenticated ? roleLabel : '登录后可查看订单、发货与审核'}}</text>
+  </view>
+
+  <view class="role-switcher">
+    <view class="role-option {{userRole === 'tourist' ? 'active' : ''}}">游客</view>
+    <view class="role-option {{userRole === 'villager' ? 'active' : ''}}">村民</view>
+    <view class="role-option {{userRole === 'committee' ? 'active' : ''}}">村委</view>
+  </view>
+
+  <view wx:if="{{!isAuthenticated}}">
+    <view class="menu-section">
+      <view class="menu-item">
+        <view class="flex-row">
+          <text class="menu-icon">🛒</text>
+          <text class="menu-text">登录后可下单并发起微信支付</text>
+        </view>
+      </view>
+      <view class="menu-item">
+        <view class="flex-row">
+          <text class="menu-icon">🧑‍🌾</text>
+          <text class="menu-text">村民登录后可发布农产品和处理订单</text>
+        </view>
+      </view>
+      <view class="menu-item">
+        <view class="flex-row">
+          <text class="menu-icon">🏛️</text>
+          <text class="menu-text">村委登录后可审核产品与处理后台事务</text>
+        </view>
+      </view>
+    </view>
+    <view class="logout-btn" bindtap="onGoLogin">
+      <text>微信授权登录</text>
+    </view>
+  </view>
+
+  <view wx:if="{{isAuthenticated}}">
+    <view wx:if="{{userRole === 'villager'}}" class="menu-section">
+      <view class="menu-item" bindtap="onMenuTap" data-type="publish">
+        <view class="flex-row">
+          <text class="menu-icon">📝</text>
+          <text class="menu-text">发布农产品</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="myProducts">
+        <view class="flex-row">
+          <text class="menu-icon">📦</text>
+          <text class="menu-text">我发布的产品</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{myProducts.length > 0}}">{{myProducts.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="sellerOrders">
+        <view class="flex-row">
+          <text class="menu-icon">🚚</text>
+          <text class="menu-text">客户订单</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{sellerOrders.length > 0}}">{{sellerOrders.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <view class="menu-item" bindtap="onMenuTap" data-type="notice">
+        <view class="flex-row">
+          <text class="menu-icon">🔔</text>
+          <text class="menu-text">消息通知</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="order">
+        <view class="flex-row">
+          <text class="menu-icon">📦</text>
+          <text class="menu-text">我的订单</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{orders.length > 0}}">{{orders.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="checkin">
+        <view class="flex-row">
+          <text class="menu-icon">📍</text>
+          <text class="menu-text">我的打卡</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{checkinRecords.length > 0}}">{{checkinRecords.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onMenuTap" data-type="repair">
+        <view class="flex-row">
+          <text class="menu-icon">🛠️</text>
+          <text class="menu-text">我的报修</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="card admin-entry" wx:if="{{userRole === 'committee'}}" bindtap="onAdminEntry">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="admin-icon">🏛️</text>
+          <text class="admin-text">村委后台</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="logout-btn" bindtap="onLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showPublish}}" bindtap="onClosePublish"></view>
+  <view class="modal-dialog" wx:if="{{showPublish}}">
+    <text class="modal-title">发布农产品</text>
+    <view class="form-group">
+      <text class="form-label">产品名称</text>
+      <input class="form-input" placeholder="如：高山有机茶" bindinput="onPubNameInput" value="{{pubName}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">价格（元）</text>
+      <input class="form-input" type="digit" placeholder="请输入价格" bindinput="onPubPriceInput" value="{{pubPrice}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">单位</text>
+      <picker range="{{['斤','瓶','盒','袋','个','箱']}}" bindchange="onPubUnitChange">
+        <view class="form-picker">{{pubUnit}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">产地</text>
+      <input class="form-input" placeholder="如：李家沟茶园" bindinput="onPubOriginInput" value="{{pubOrigin}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">标签</text>
+      <input class="form-input" placeholder="如：有机认证" bindinput="onPubTagInput" value="{{pubTag}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">产品图片</text>
+      <view class="image-picker" bindtap="onChooseImage" wx:if="{{!pubImage}}">
+        <text class="image-picker-icon">📷</text>
+        <text class="image-picker-text">点击拍照/选图</text>
+      </view>
+      <view class="image-preview" wx:if="{{pubImage}}">
+        <image class="image-preview-pic" src="{{pubImage}}" mode="aspectFill" />
+        <view class="image-remove" bindtap="onRemoveImage">✕</view>
+      </view>
+    </view>
+    <view class="modal-btns">
+      <button class="modal-cancel" bindtap="onClosePublish">取消</button>
+      <button class="modal-submit" bindtap="onSubmitPublish">提交审核</button>
+    </view>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="onCloseModal"></view>
+  <view class="modal-dialog" wx:if="{{showModal}}">
+    <text class="modal-title">{{modalTitle}}</text>
+
+    <view wx:if="{{modalType === 'order'}}">
+      <view class="detail-item" wx:for="{{orders}}" wx:key="id">
+        <view class="flex-between">
+          <text class="detail-name">{{item.product_name || item.productName}} × {{item.amount}}</text>
+          <text class="detail-status {{item.status === '已完成' ? 'done' : ''}}">{{item.status}}</text>
+        </view>
+        <text class="detail-sub">¥{{item.total_price || item.totalPrice || item.price}} · {{item.created_at || item.time || item.date}}</text>
+      </view>
+      <view wx:if="{{orders.length === 0}}" class="empty-state">暂无订单</view>
+    </view>
+
+    <view wx:if="{{modalType === 'checkin'}}">
+      <view class="detail-item" wx:for="{{checkinRecords}}" wx:key="id">
+        <text class="detail-name">{{item.site_name || item.siteName}}</text>
+        <text class="detail-sub">{{item.created_at || (item.date + ' ' + item.time)}}</text>
+      </view>
+      <view wx:if="{{checkinRecords.length === 0}}" class="empty-state">暂无打卡记录</view>
+    </view>
+
+    <view wx:if="{{modalType === 'repair'}}">
+      <view class="detail-item" wx:for="{{repairRecords}}" wx:key="id">
+        <view class="flex-between">
+          <text class="detail-name">{{item.type}}</text>
+          <text class="detail-status {{item.status === '已处理' ? 'done' : ''}}">{{item.status}}</text>
+        </view>
+        <text class="detail-sub">{{item.description || item.desc}} · {{item.created_at || item.date}}</text>
+      </view>
+      <view wx:if="{{repairRecords.length === 0}}" class="empty-state">暂无报修记录</view>
+    </view>
+
+    <view wx:if="{{modalType === 'myProducts'}}">
+      <view class="detail-item" wx:for="{{myProducts}}" wx:key="id">
+        <view class="flex-between">
+          <text class="detail-name">{{item.name}}</text>
+          <text class="detail-status {{item.isApproved ? 'done' : ''}}">{{item.isApproved ? '已上架' : '待审核'}}</text>
+        </view>
+        <text class="detail-sub">¥{{item.price}}/{{item.unit}} · {{item.origin}}</text>
+      </view>
+      <view wx:if="{{myProducts.length === 0}}" class="empty-state">暂无已发布产品</view>
+    </view>
+
+    <view wx:if="{{modalType === 'sellerOrders'}}">
+      <view class="detail-item" wx:for="{{sellerOrders}}" wx:key="id">
+        <view class="flex-between">
+          <text class="detail-name">{{item.productName || item.product_name}} × {{item.amount}}</text>
+          <text class="detail-status {{item.status === '已完成' ? 'done' : ''}}">{{item.status}}</text>
+        </view>
+        <text class="detail-sub">¥{{item.total_price || item.totalPrice}} · {{item.user_name || item.buyerName}} · {{item.user_phone || item.buyerPhone}}</text>
+        <view class="order-actions" wx:if="{{item.status === '待处理' || item.status === '已发货'}}">
+          <text class="order-btn ship" wx:if="{{item.status === '待处理'}}" bindtap="onShipOrder" data-id="{{item.id}}">发货</text>
+          <text class="order-btn done" wx:if="{{item.status === '已发货'}}" bindtap="onCompleteOrder" data-id="{{item.id}}">完成</text>
+        </view>
+      </view>
+      <view wx:if="{{sellerOrders.length === 0}}" class="empty-state">暂无客户订单</view>
+    </view>
+
+    <view wx:if="{{modalType === 'notifications'}}">
+      <view class="detail-item" wx:for="{{notifications}}" wx:key="id">
+        <text class="detail-name {{item.read ? '' : 'unread'}}">{{item.message}}</text>
+        <text class="detail-sub">{{item.time}}</text>
+      </view>
+      <view wx:if="{{notifications.length === 0}}" class="empty-state">暂无通知</view>
+    </view>
+
+    <button class="modal-submit" style="width: 100%; margin-top: 20rpx;" bindtap="onCloseModal">关闭</button>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</view>

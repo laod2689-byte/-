@@ -1,0 +1,95 @@
+<!-- 红色文化页 -->
+<view class="page">
+  <top-bar title="红色传承" />
+
+  <!-- 红色遗址地图 -->
+  <view class="card">
+    <text class="section-title">🗺️ 红色遗址</text>
+    <view class="map-container">
+      <view class="map-bg">
+        <image class="map-img" src="https://picsum.photos/seed/map/690/360" mode="aspectFill" />
+        <view class="map-dot" wx:for="{{redSites}}" wx:key="id" style="left: {{item.map_x || item.x}}rpx; top: {{item.map_y || item.y}}rpx;" bindtap="onSiteTap" data-item="{{item}}">
+          <text class="map-dot-icon">📍</text>
+          <text class="map-dot-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 红色故事列表 - 左图右文 -->
+  <view class="card">
+    <text class="section-title">📖 红色故事</text>
+    <view class="story-item" wx:for="{{redStories}}" wx:key="id" bindtap="onStoryTap" data-item="{{item}}">
+      <image class="story-thumb" src="{{item.image_url || item.image}}" mode="aspectFill" />
+      <view class="story-content">
+        <text class="story-title">{{item.title}}</text>
+        <text class="story-summary">{{item.summary}}</text>
+        <text class="story-source">来源：{{item.source}}</text>
+      </view>
+      <text class="story-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 红色影音区 -->
+  <view class="card">
+    <text class="section-title">🎬 红色影音 · 免注册观看</text>
+    <scroll-view scroll-x class="media-scroll">
+      <view class="media-item" wx:for="{{redMedias}}" wx:key="id" bindtap="onMediaTap" data-item="{{item}}">
+        <view class="media-cover">
+          <image class="media-cover-img" src="{{item.cover_url || item.cover}}" mode="aspectFill" />
+          <view class="media-play-overlay">
+            <text class="media-play-icon">▶</text>
+          </view>
+        </view>
+        <text class="media-title">{{item.title}}</text>
+        <text class="media-duration">{{item.duration}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 红色打卡入口 -->
+  <view class="btn-red checkin-btn" bindtap="onCheckinTap">
+    <text>📍 我要打卡</text>
+  </view>
+
+  <!-- 打卡弹窗 -->
+  <view class="modal-mask" wx:if="{{showCheckin}}" bindtap="onCloseCheckin"></view>
+  <view class="modal-dialog" wx:if="{{showCheckin}}">
+    <text class="modal-title">红色打卡</text>
+    <view class="form-group">
+      <text class="form-label">选择遗址</text>
+      <picker range="{{siteNames}}" bindchange="onCheckinSiteChange">
+        <view class="form-picker">{{siteNames[checkinSiteIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">留言（可选）</text>
+      <textarea class="form-textarea" placeholder="写下您的心情或感想..." bindinput="onCheckinMsgInput" value="{{checkinMsg}}" maxlength="100" />
+    </view>
+    <!-- 打卡海报预览 -->
+    <view class="poster-preview" wx:if="{{showPoster}}">
+      <view class="poster-card">
+        <text class="poster-title">🇨🇳 红色打卡纪念</text>
+        <text class="poster-site">📍 {{siteNames[checkinSiteIndex]}}</text>
+        <text class="poster-date">🕐 {{checkinDate}}</text>
+        <text class="poster-msg" wx:if="{{checkinMsg}}">"{{checkinMsg}}"</text>
+        <text class="poster-footer">传承红色基因 · 弘扬革命精神</text>
+      </view>
+    </view>
+    <view class="modal-btns">
+      <button class="modal-cancel" bindtap="onCloseCheckin">取消</button>
+      <button class="modal-submit" bindtap="onConfirmCheckin">生成纪念海报</button>
+    </view>
+  </view>
+
+  <!-- 故事详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showStory}}" bindtap="onCloseStory"></view>
+  <view class="modal-dialog story-dialog" wx:if="{{showStory}}">
+    <text class="modal-title">{{currentStory.title}}</text>
+    <text class="story-detail-content">{{currentStory.content}}</text>
+    <text class="story-detail-source">—— {{currentStory.source}}</text>
+    <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onCloseStory">我知道了</button>
+  </view>
+
+  <view style="height: 60rpx;"></view>
+</view>

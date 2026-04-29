@@ -1,0 +1,186 @@
+<!-- 管理后台（极简版） -->
+<view class="page">
+  <top-bar title="管理后台" />
+
+  <!-- 数据概览 -->
+  <view class="data-cards">
+    <view class="data-card">
+      <text class="data-value">{{overview.todayVisits}}</text>
+      <text class="data-label">今日访问</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value warn">{{overview.pendingReview}}</text>
+      <text class="data-label">待审核</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value warn">{{overview.pendingRepair}}</text>
+      <text class="data-label">待处理报修</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value">{{overview.monthlyOrders}}</text>
+      <text class="data-label">本月订单</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onMenuTap" data-type="notice">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">📢</text>
+          <text class="menu-text">发布公告</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="review">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">📦</text>
+          <text class="menu-text">审核农货上架</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge">{{overview.pendingReview}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="repair">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">🔧</text>
+          <text class="menu-text">处理报修</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge">{{overview.pendingRepair}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="manageNotice">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">📋</text>
+          <text class="menu-text">管理公告</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{allNotices.length > 0}}">{{allNotices.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="manageProduct">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">🗑️</text>
+          <text class="menu-text">管理产品</text>
+        </view>
+        <view class="flex-row">
+          <text class="menu-badge" wx:if="{{allProducts.length > 0}}">{{allProducts.length}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="onMenuTap" data-type="data">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="menu-icon">📊</text>
+          <text class="menu-text">查看访问数据</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审核弹窗 -->
+  <view class="modal-mask" wx:if="{{showReview}}" bindtap="onCloseReview"></view>
+  <view class="modal-dialog" wx:if="{{showReview}}">
+    <text class="modal-title">待审核农货</text>
+    <view class="review-item" wx:for="{{pendingReviews}}" wx:key="id">
+      <view class="flex-between">
+        <view>
+          <text class="review-name">{{item.product_name || item.productName}}</text>
+          <text class="review-sub">农户：{{item.farmer}} · {{item.apply_date || item.applyDate}}</text>
+        </view>
+        <view class="review-actions">
+          <text class="review-reject" bindtap="onReject" data-id="{{item.id}}">拒绝</text>
+          <text class="review-approve" bindtap="onApprove" data-id="{{item.id}}">通过</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{pendingReviews.length === 0}}" class="empty-state">暂无待审核项目</view>
+    <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onCloseReview">关闭</button>
+  </view>
+
+  <!-- 报修处理弹窗 -->
+  <view class="modal-mask" wx:if="{{showRepair}}" bindtap="onCloseRepair"></view>
+  <view class="modal-dialog" wx:if="{{showRepair}}">
+    <text class="modal-title">待处理报修</text>
+    <view class="review-item" wx:for="{{pendingRepairs}}" wx:key="id">
+      <view class="flex-between">
+        <view>
+          <text class="review-name">{{item.type}}</text>
+          <text class="review-sub">{{item.description || item.desc}}</text>
+          <text class="review-sub">报修人：{{item.reporter_name || item.reporter}} · {{item.created_at || item.date}}</text>
+        </view>
+        <text class="review-done" bindtap="onMarkDone" data-id="{{item.id}}">完成</text>
+      </view>
+    </view>
+    <view wx:if="{{pendingRepairs.length === 0}}" class="empty-state">暂无待处理报修</view>
+    <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onCloseRepair">关闭</button>
+  </view>
+
+  <!-- 发布公告弹窗 -->
+  <view class="modal-mask" wx:if="{{showNotice}}" bindtap="onCloseNotice"></view>
+  <view class="modal-dialog" wx:if="{{showNotice}}">
+    <text class="modal-title">发布公告</text>
+    <view class="form-group">
+      <text class="form-label">公告标题</text>
+      <input class="form-input" placeholder="请输入公告标题" bindinput="onNoticeTitleInput" value="{{noticeTitle}}" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">公告内容</text>
+      <textarea class="form-textarea" placeholder="请输入公告内容..." bindinput="onNoticeContentInput" value="{{noticeContent}}" maxlength="500" />
+    </view>
+    <view class="modal-btns">
+      <button class="modal-cancel" bindtap="onCloseNotice">取消</button>
+      <button class="modal-submit" bindtap="onSubmitNotice">发布</button>
+    </view>
+  </view>
+
+  <!-- 管理公告弹窗 -->
+  <view class="modal-mask" wx:if="{{showManageNotice}}" bindtap="onCloseManageNotice"></view>
+  <view class="modal-dialog" wx:if="{{showManageNotice}}">
+    <text class="modal-title">管理公告</text>
+    <view class="review-item" wx:for="{{allNotices}}" wx:key="id">
+      <view class="flex-between">
+        <view>
+          <text class="review-name">{{item.title}}</text>
+          <text class="review-sub">{{item.date}}</text>
+        </view>
+        <text class="review-delete" bindtap="onDeleteNotice" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+    <view wx:if="{{allNotices.length === 0}}" class="empty-state">暂无公告</view>
+    <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onCloseManageNotice">关闭</button>
+  </view>
+
+  <!-- 管理产品弹窗 -->
+  <view class="modal-mask" wx:if="{{showManageProduct}}" bindtap="onCloseManageProduct"></view>
+  <view class="modal-dialog" wx:if="{{showManageProduct}}">
+    <text class="modal-title">管理产品</text>
+    <view class="review-item" wx:for="{{allProducts}}" wx:key="id">
+      <view class="flex-between">
+        <view>
+          <text class="review-name">{{item.name}}</text>
+          <text class="review-sub">农户：{{item.farmer}} · ¥{{item.price}} · {{item.isApproved ? '已上架' : '待审核'}}</text>
+        </view>
+        <text class="review-delete" bindtap="onDeleteProduct" data-id="{{item.id}}">下架</text>
+      </view>
+    </view>
+    <view wx:if="{{allProducts.length === 0}}" class="empty-state">暂无产品</view>
+    <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onCloseManageProduct">关闭</button>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</view>

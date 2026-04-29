@@ -1,0 +1,10 @@
+<!-- 四大功能入口网格 -->
+<view class="func-grid">
+  <view class="func-item" wx:for="{{items}}" wx:key="id" bindtap="onTap" data-url="{{item.url}}">
+    <view class="func-icon" style="background: {{item.color || '#B71C1C'}};">
+      <text class="func-icon-text">{{item.icon}}</text>
+    </view>
+    <text class="func-name">{{item.name}}</text>
+    <text class="func-desc">{{item.desc}}</text>
+  </view>
+</view>

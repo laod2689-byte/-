@@ -1,0 +1,246 @@
+<!-- 便民服务页 -->
+<view class="page">
+  <top-bar title="便民服务" />
+
+  <!-- 高频服务 2×3 网格 -->
+  <view class="service-grid">
+    <view class="service-item" wx:for="{{services}}" wx:key="id" bindtap="onServiceTap" data-item="{{item}}">
+      <view class="service-icon-wrap" style="background: {{item.color}};">
+        <text class="service-icon">{{item.icon}}</text>
+      </view>
+      <text class="service-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 报修通道 -->
+  <view class="card repair-card" bindtap="onRepairTap">
+    <view class="flex-between">
+      <view class="flex-row">
+        <text class="repair-icon">🔧</text>
+        <view>
+          <text class="repair-title">我要报修</text>
+          <text class="repair-desc">路灯、水管、路面等公共设施报修</text>
+        </view>
+      </view>
+      <text class="repair-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 最新政策 -->
+  <view class="card policy-section">
+    <view class="section-title-row">
+      <view class="red-bar"></view>
+      <text class="section-title">最新政策</text>
+    </view>
+    <view class="policy-item" wx:for="{{policies}}" wx:key="id" bindtap="onPolicyTap" data-item="{{item}}">
+      <view class="flex-between">
+        <text class="policy-title">{{item.title}}</text>
+        <text class="policy-date">{{item.date}}</text>
+      </view>
+      <text class="policy-summary">{{item.summary}}</text>
+    </view>
+  </view>
+
+  <!-- 报修弹窗 -->
+  <view class="modal-mask" wx:if="{{showRepair}}" bindtap="onCloseRepair"></view>
+  <view class="modal-dialog" wx:if="{{showRepair}}">
+    <text class="modal-title">报修申请</text>
+    <view class="form-group">
+      <text class="form-label">报修类型</text>
+      <picker range="{{repairTypes}}" bindchange="onRepairTypeChange">
+        <view class="form-picker">{{repairTypes[repairTypeIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">详细描述</text>
+      <textarea class="form-textarea" placeholder="请描述具体位置和问题..." bindinput="onRepairDescInput" value="{{repairDesc}}" maxlength="200" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" placeholder="请输入您的手机号" bindinput="onRepairPhoneInput" value="{{repairPhone}}" maxlength="11" />
+    </view>
+    <view class="modal-btns">
+      <button class="modal-cancel" bindtap="onCloseRepair">取消</button>
+      <button class="modal-submit" bindtap="onSubmitRepair">提交</button>
+    </view>
+  </view>
+
+  <!-- 服务查询弹窗 -->
+  <view class="modal-mask" wx:if="{{showServiceModal}}" bindtap="onCloseServiceModal"></view>
+  <view class="modal-dialog service-modal" wx:if="{{showServiceModal}}">
+    <text class="modal-title">{{serviceTitle}}</text>
+
+    <!-- ===== 查询输入表单 ===== -->
+    <block wx:if="{{serviceQuerying}}">
+      <!-- 社保查询表单 -->
+      <block wx:if="{{serviceType === 'shebao'}}">
+        <view class="form-group">
+          <text class="form-label">姓名</text>
+          <input class="form-input" placeholder="请输入参保人姓名" bindinput="onQueryNameInput" value="{{queryName}}" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">身份证号</text>
+          <input class="form-input" type="idcard" placeholder="请输入18位身份证号" bindinput="onQueryIdCardInput" value="{{queryIdCard}}" maxlength="18" />
+        </view>
+      </block>
+
+      <!-- 医保查询表单 -->
+      <block wx:if="{{serviceType === 'yibao'}}">
+        <view class="form-group">
+          <text class="form-label">姓名</text>
+          <input class="form-input" placeholder="请输入参保人姓名" bindinput="onQueryNameInput" value="{{queryName}}" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">医保卡号</text>
+          <input class="form-input" placeholder="请输入医保卡号" bindinput="onQueryCardNoInput" value="{{queryCardNo}}" />
+        </view>
+      </block>
+
+      <!-- 养老认证表单 -->
+      <block wx:if="{{serviceType === 'yanglao'}}">
+        <view class="form-group">
+          <text class="form-label">姓名</text>
+          <input class="form-input" placeholder="请输入姓名" bindinput="onQueryNameInput" value="{{queryName}}" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">身份证号</text>
+          <input class="form-input" type="idcard" placeholder="请输入18位身份证号" bindinput="onQueryIdCardInput" value="{{queryIdCard}}" maxlength="18" />
+        </view>
+      </block>
+
+      <!-- 水电缴费表单 -->
+      <block wx:if="{{serviceType === 'shuidian'}}">
+        <view class="form-group">
+          <text class="form-label">户号</text>
+          <input class="form-input" placeholder="请输入缴费户号" bindinput="onQueryAccountNoInput" value="{{queryAccountNo}}" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">户主姓名</text>
+          <input class="form-input" placeholder="请输入户主姓名" bindinput="onQueryNameInput" value="{{queryName}}" />
+        </view>
+      </block>
+
+      <button class="modal-submit" style="width:100%;margin-top:20rpx;" bindtap="onSubmitQuery">查询</button>
+    </block>
+
+    <!-- ===== 查询加载中 ===== -->
+    <block wx:if="{{!serviceQuerying && serviceLoading}}">
+      <view class="loading-wrap">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">正在查询，请稍候...</text>
+      </view>
+    </block>
+
+    <!-- ===== 查询结果 ===== -->
+    <block wx:if="{{!serviceQuerying && !serviceLoading}}">
+      <!-- 社保查询结果 -->
+      <block wx:if="{{serviceType === 'shebao'}}">
+        <view class="svc-card">
+          <view class="svc-row"><text class="svc-label">姓名</text><text class="svc-value">{{serviceData.name}}</text></view>
+          <view class="svc-row"><text class="svc-label">身份证号</text><text class="svc-value">{{serviceData.idCard}}</text></view>
+          <view class="svc-row"><text class="svc-label">参保状态</text><text class="svc-value svc-green">{{serviceData.status}}</text></view>
+          <view class="svc-row"><text class="svc-label">参保单位</text><text class="svc-value">{{serviceData.company}}</text></view>
+          <view class="svc-row"><text class="svc-label">缴费基数</text><text class="svc-value">¥{{serviceData.baseAmount}}/月</text></view>
+        </view>
+        <text class="svc-subtitle">近3个月缴费记录</text>
+        <view class="svc-record" wx:for="{{serviceData.records}}" wx:key="date">
+          <view class="flex-between">
+            <text>{{item.date}}</text><text>¥{{item.amount}}</text><text class="svc-green">{{item.status}}</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 医保查询结果 -->
+      <block wx:if="{{serviceType === 'yibao'}}">
+        <view class="svc-card">
+          <view class="svc-row"><text class="svc-label">姓名</text><text class="svc-value">{{serviceData.name}}</text></view>
+          <view class="svc-row"><text class="svc-label">医保卡号</text><text class="svc-value">{{serviceData.cardNo}}</text></view>
+          <view class="svc-row"><text class="svc-label">账户余额</text><text class="svc-value svc-red">¥{{serviceData.balance}}</text></view>
+          <view class="svc-row"><text class="svc-label">账户状态</text><text class="svc-value svc-green">{{serviceData.status}}</text></view>
+        </view>
+        <text class="svc-subtitle">近3次消费记录</text>
+        <view class="svc-record" wx:for="{{serviceData.records}}" wx:key="date">
+          <view class="flex-between">
+            <view>
+              <text class="svc-record-title">{{item.org}}</text>
+              <text class="svc-record-sub">{{item.date}} · {{item.type}}</text>
+            </view>
+            <text class="svc-value">¥{{item.amount}}</text>
+          </view>
+          <text class="svc-record-self">自付：¥{{item.selfPay}}</text>
+        </view>
+      </block>
+
+      <!-- 养老认证结果 -->
+      <block wx:if="{{serviceType === 'yanglao'}}">
+        <view class="svc-card">
+          <view class="svc-row"><text class="svc-label">姓名</text><text class="svc-value">{{serviceData.name}}</text></view>
+          <view class="svc-row"><text class="svc-label">年龄</text><text class="svc-value">{{serviceData.age}}岁</text></view>
+          <view class="svc-row"><text class="svc-label">月养老金</text><text class="svc-value svc-red">¥{{serviceData.pensionAmount}}</text></view>
+          <view class="svc-row"><text class="svc-label">发放卡号</text><text class="svc-value">{{serviceData.bankCard}}</text></view>
+          <view class="svc-row"><text class="svc-label">认证状态</text><text class="svc-value svc-green">{{serviceData.status}}</text></view>
+          <view class="svc-row"><text class="svc-label">上次认证</text><text class="svc-value">{{serviceData.lastCertify}}</text></view>
+          <view class="svc-row"><text class="svc-label">下次认证截止</text><text class="svc-value svc-warn">{{serviceData.nextCertify}}</text></view>
+        </view>
+        <text class="svc-subtitle">近3个月发放记录</text>
+        <view class="svc-record" wx:for="{{serviceData.records}}" wx:key="date">
+          <view class="flex-between">
+            <text>{{item.date}}</text><text>¥{{item.amount}}</text><text class="svc-green">{{item.status}}</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 水电缴费结果 -->
+      <block wx:if="{{serviceType === 'shuidian'}}">
+        <view class="svc-card">
+          <view class="svc-row"><text class="svc-label">户名</text><text class="svc-value">{{serviceData.name}}</text></view>
+          <view class="svc-row"><text class="svc-label">地址</text><text class="svc-value">{{serviceData.address}}</text></view>
+        </view>
+        <text class="svc-subtitle">缴费记录</text>
+        <view class="svc-record" wx:for="{{serviceData.records}}" wx:key="id">
+          <view class="flex-between">
+            <view>
+              <text class="svc-record-title">{{item.type}} · {{item.period}}</text>
+              <text class="svc-record-sub">截止：{{item.dueDate}}</text>
+            </view>
+            <text class="svc-value">¥{{item.amount}}</text>
+          </view>
+          <view class="flex-between" style="margin-top:6rpx;">
+            <text class="svc-record-self {{item.status === '已缴' ? 'svc-green' : 'svc-warn'}}">{{item.status}}</text>
+            <text wx:if="{{item.status === '待缴费' && payBillId !== item.id}}" class="pay-btn" bindtap="onPayBill" data-id="{{item.id}}">立即缴费</text>
+            <text wx:if="{{item.status === '待缴费' && payBillId === item.id}}" class="pay-btn paying">缴费中…</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 政策查询（直接显示） -->
+      <block wx:if="{{serviceType === 'zhengce'}}">
+        <view class="policy-item" wx:for="{{policies}}" wx:key="id" bindtap="onPolicyTap" data-item="{{item}}">
+          <view class="flex-between">
+            <text class="policy-title">{{item.title}}</text>
+            <text class="policy-date">{{item.date}}</text>
+          </view>
+          <text class="policy-summary">{{item.summary}}</text>
+        </view>
+      </block>
+
+      <!-- 办事指南（直接显示） -->
+      <block wx:if="{{serviceType === 'zhinan'}}">
+        <view class="guide-item" wx:for="{{serviceData}}" wx:key="title">
+          <text class="guide-title">📋 {{item.title}}</text>
+          <text class="guide-steps">{{item.steps}}</text>
+          <text class="guide-material">📎 所需材料：{{item.material}}</text>
+        </view>
+      </block>
+
+      <view class="modal-btns" style="margin-top:20rpx;">
+        <button class="modal-cancel" bindtap="onBackQuery">重新查询</button>
+        <button class="modal-submit" bindtap="onCloseServiceModal">关闭</button>
+      </view>
+    </block>
+
+    <button wx:if="{{serviceQuerying}}" class="modal-cancel" style="width:100%;margin-top:16rpx;" bindtap="onCloseServiceModal">取消</button>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</view>

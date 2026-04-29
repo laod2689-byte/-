@@ -1,0 +1,255 @@
+/* 首页 */
+
+/* 轮播 */
+.banner-swiper {
+  height: 360rpx;
+}
+
+.banner-slide {
+  height: 360rpx;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 主题1：红色遗址 — 深红渐变 */
+.banner-theme-1 {
+  background: linear-gradient(135deg, #8B0000 0%, #B71C1C 30%, #C62828 60%, #D32F2F 100%);
+}
+
+/* 主题2：美丽乡村 — 绿色渐变 */
+.banner-theme-2 {
+  background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 30%, #388E3C 60%, #43A047 100%);
+}
+
+/* 主题3：惠民通知 — 金色渐变 */
+.banner-theme-3 {
+  background: linear-gradient(135deg, #5D4037 0%, #8D6E63 30%, #A1887F 60%, #BCAAA4 100%);
+}
+
+/* 装饰纹理 */
+.banner-pattern {
+  position: absolute;
+  top: -60rpx;
+  right: -60rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.banner-pattern::after {
+  content: '';
+  position: absolute;
+  bottom: -40rpx;
+  left: -80rpx;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* 主题图标 */
+.banner-icon {
+  font-size: 72rpx;
+  margin-bottom: 14rpx;
+  z-index: 1;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0,0,0,0.2));
+}
+
+/* 文字区 */
+.banner-text {
+  z-index: 1;
+  text-align: center;
+  padding: 0 60rpx;
+}
+
+.banner-title {
+  color: #fff;
+  font-size: 42rpx;
+  font-weight: bold;
+  display: block;
+  text-shadow: 0 2rpx 12rpx rgba(0,0,0,0.35);
+  letter-spacing: 2rpx;
+}
+
+.banner-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 26rpx;
+  display: block;
+  margin-top: 12rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.25);
+}
+
+/* 村镇公告 */
+.notice-section {
+  padding-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.red-bar {
+  width: 6rpx;
+  height: 36rpx;
+  background: var(--red);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+.green-bar {
+  width: 6rpx;
+  height: 36rpx;
+  background: var(--green);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.notice-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.notice-item:last-child {
+  border-bottom: none;
+}
+
+.notice-title {
+  font-size: 30rpx;
+  color: var(--text);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 500rpx;
+}
+
+.notice-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+/* 红色小知识 */
+.knowledge-card {
+  border-left: 6rpx solid var(--green);
+}
+
+.knowledge-text {
+  font-size: 30rpx;
+  color: var(--text);
+  line-height: 1.8;
+  display: block;
+  margin-top: 16rpx;
+}
+
+.knowledge-source {
+  font-size: 24rpx;
+  color: var(--green);
+  display: block;
+  text-align: right;
+  margin-top: 12rpx;
+}
+
+/* 乡村特产 */
+.product-section {
+  padding-bottom: 20rpx;
+}
+
+.index-product-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.index-product-card {
+  width: calc(50% - 12rpx);
+  background: var(--bg);
+  border-radius: 12rpx;
+  margin: 10rpx 12rpx 10rpx 0;
+  overflow: hidden;
+}
+
+.index-product-card:nth-child(2n) {
+  margin-right: 0;
+}
+
+.index-product-img {
+  width: 100%;
+  height: 180rpx;
+  background: #e0e0e0;
+}
+
+.index-product-info {
+  padding: 14rpx;
+}
+
+.index-product-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.index-product-price {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--red);
+  display: block;
+  margin-top: 6rpx;
+}
+
+.index-product-unit {
+  font-size: 20rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+.index-product-farmer {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* 一键呼叫 */
+.call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 34rpx;
+}
+
+.call-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}

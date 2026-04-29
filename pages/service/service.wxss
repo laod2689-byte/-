@@ -1,0 +1,384 @@
+/* 便民服务 */
+
+/* 服务网格 */
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 30rpx;
+}
+
+.service-item {
+  width: calc(33.333% - 20rpx);
+  background: var(--white);
+  border-radius: 16rpx;
+  padding: 28rpx 10rpx;
+  margin: 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.service-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14rpx;
+}
+
+.service-icon {
+  font-size: 38rpx;
+}
+
+.service-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+/* 报修卡片 */
+.repair-card {
+  background: linear-gradient(135deg, #FFF5F5, #FFFFFF);
+  border: 2rpx solid #FFD0D0;
+}
+
+.repair-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.repair-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--red);
+  display: block;
+}
+
+.repair-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.repair-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  font-weight: bold;
+}
+
+/* 政策 */
+.policy-section {
+  padding-bottom: 20rpx;
+}
+
+.red-bar {
+  width: 6rpx;
+  height: 36rpx;
+  background: var(--red);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.policy-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.policy-item:last-child {
+  border-bottom: none;
+}
+
+.policy-title {
+  font-size: 30rpx;
+  color: var(--text);
+  max-width: 420rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.policy-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.policy-summary {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 报修弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+
+.modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 620rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  z-index: 201;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.form-picker {
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.form-textarea {
+  width: 100%;
+  height: 160rpx;
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-input {
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.modal-cancel {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #999;
+}
+
+.modal-submit {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: var(--red);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ===== 服务查询弹窗 ===== */
+.service-modal {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.svc-card {
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.svc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid var(--divider);
+}
+
+.svc-row:last-child {
+  border-bottom: none;
+}
+
+.svc-label {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.svc-value {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.svc-green { color: var(--green); }
+.svc-red { color: var(--red); }
+.svc-warn { color: #F57C00; }
+
+.svc-subtitle {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+  border-left: 4rpx solid var(--red);
+}
+
+.svc-record {
+  background: var(--bg);
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.svc-record-title {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: bold;
+  display: block;
+}
+
+.svc-record-sub {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.svc-record-self {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  text-align: right;
+  margin-top: 4rpx;
+}
+
+.pay-btn {
+  font-size: 24rpx;
+  color: #fff;
+  background: #F57C00;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.pay-btn.paying {
+  background: #E0E0E0;
+  color: #999;
+}
+
+.svc-tip {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  text-align: center;
+  margin-top: 20rpx;
+  line-height: 1.6;
+}
+
+/* 办事指南 */
+.guide-item {
+  background: var(--bg);
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 14rpx;
+}
+
+.guide-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+}
+
+.guide-steps {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.guide-material {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 查询加载动画 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+}
+
+.loading-spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid var(--divider);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-top: 24rpx;
+}

@@ -1,0 +1,48 @@
+.func-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 30rpx;
+}
+
+.func-item {
+  width: calc(50% - 15rpx);
+  background: var(--white);
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  margin: 15rpx 15rpx 15rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.func-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+.func-icon {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.func-icon-text {
+  font-size: 44rpx;
+}
+
+.func-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 6rpx;
+}
+
+.func-desc {
+  font-size: 24rpx;
+  color: #999;
+}

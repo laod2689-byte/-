@@ -1,0 +1,4 @@
+{
+  "envId": "replace-with-your-cloudbase-env-id",
+  "functionRoot": "./cloudfunctions"
+}

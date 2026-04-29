@@ -1,0 +1,85 @@
+<!-- 数字乡村页 -->
+<view class="page">
+  <top-bar title="数字乡村" />
+
+  <!-- 村情数据卡片 -->
+  <view class="data-cards">
+    <view class="data-card">
+      <text class="data-value">{{villageData.population}}<text class="data-unit"> 人</text></text>
+      <text class="data-label">全村人口</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value">{{villageData.land_area || villageData.landArea}}<text class="data-unit"> 亩</text></text>
+      <text class="data-label">耕地面积</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value">{{villageData.party_members || villageData.partyMembers}}<text class="data-unit"> 名</text></text>
+      <text class="data-label">党员</text>
+    </view>
+    <view class="data-card">
+      <text class="data-value">{{villageData.collective_income || villageData.collectiveIncome}}<text class="data-unit"> 万元</text></text>
+      <text class="data-label">年集体经济收入</text>
+    </view>
+  </view>
+
+  <!-- 村务公开 -->
+  <view class="card">
+    <view class="flex-between" style="margin-bottom: 20rpx;">
+      <text class="section-title">📋 村务公开</text>
+    </view>
+    <view class="affair-tabs">
+      <view class="affair-tab {{affairTab === 'all' ? 'active' : ''}}" bindtap="onAffairTab" data-tab="all">全部</view>
+      <view class="affair-tab {{affairTab === '财务公开' ? 'active' : ''}}" bindtap="onAffairTab" data-tab="财务公开">财务</view>
+      <view class="affair-tab {{affairTab === '政策文件' ? 'active' : ''}}" bindtap="onAffairTab" data-tab="政策文件">政策</view>
+      <view class="affair-tab {{affairTab === '会议纪要' ? 'active' : ''}}" bindtap="onAffairTab" data-tab="会议纪要">会议</view>
+    </view>
+    <view class="affair-item" wx:for="{{filteredAffairs}}" wx:key="id" bindtap="onAffairTap" data-item="{{item}}">
+      <view class="flex-between">
+        <text class="affair-title">{{item.title}}</text>
+        <text class="affair-type">{{item.type}}</text>
+      </view>
+      <text class="affair-date">{{item.date}}</text>
+    </view>
+    <view wx:if="{{filteredAffairs.length === 0}}" class="empty-state">暂无相关村务信息</view>
+  </view>
+
+  <!-- 乡村摄像头 -->
+  <view class="card camera-card" bindtap="onCameraTap">
+    <view class="flex-between">
+      <view class="flex-row">
+        <text class="camera-icon">📹</text>
+        <view>
+          <text class="camera-title">乡村公共监控</text>
+          <text class="camera-desc">公共区域 · 开放查看</text>
+        </view>
+      </view>
+      <text class="camera-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 党员在线 -->
+  <view class="card">
+    <text class="section-title">👥 党员在线</text>
+    <view class="member-item" wx:for="{{partyMembers}}" wx:key="id">
+      <image class="member-avatar" src="https://api.dicebear.com/7.x/initials/svg?seed={{item.name}}" mode="aspectFit" />
+      <view class="member-info">
+        <text class="member-name">{{item.name}}<text class="member-role"> · {{item.role}}</text></text>
+        <text class="member-service">🟢 {{item.service}}</text>
+      </view>
+      <view class="member-call" bindtap="onCallMember" data-phone="{{item.phone}}">
+        <text class="call-icon-small">📞</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 摄像头预览弹窗 -->
+  <view class="camera-modal" wx:if="{{showCamera}}" bindtap="onCloseCamera">
+    <view class="camera-preview">
+      <image class="camera-img" src="https://picsum.photos/seed/camera/600/450" mode="aspectFill" />
+      <text class="camera-time">更新于 1分钟前</text>
+    </view>
+    <button class="camera-close-btn" bindtap="onCloseCamera">关闭</button>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</view>

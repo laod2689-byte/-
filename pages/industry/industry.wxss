@@ -1,0 +1,269 @@
+/* 乡村产业 */
+
+/* 直播横幅 */
+.live-banner {
+  background: linear-gradient(135deg, #FFF8E1, #FFFFFF);
+  border: 2rpx solid #FFE082;
+}
+
+.live-icon {
+  font-size: 56rpx;
+  margin-right: 20rpx;
+}
+
+.live-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.live-badge {
+  font-size: 22rpx;
+  color: #fff;
+  background: #F44336;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.live-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 6rpx;
+}
+
+.live-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+/* 特产网格 */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 30rpx;
+}
+
+.product-card {
+  width: calc(50% - 15rpx);
+  background: var(--white);
+  border-radius: 16rpx;
+  margin: 15rpx 15rpx 15rpx 0;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.product-card:nth-child(2n) {
+  margin-right: 0;
+}
+
+.product-img {
+  width: 100%;
+  height: 220rpx;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.product-img-pic {
+  width: 100%;
+  height: 100%;
+}
+
+.product-tag {
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  background: var(--red);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+}
+
+.product-info {
+  padding: 16rpx;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+}
+
+.product-price-row {
+  margin-top: 8rpx;
+}
+
+.product-price {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--red);
+}
+
+.product-unit {
+  font-size: 22rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+.product-origin {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 6rpx;
+}
+
+.product-farmer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4rpx;
+}
+
+.product-farmer {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.product-phone {
+  font-size: 20rpx;
+  color: #B0B0B0;
+}
+
+.product-actions {
+  display: flex;
+  border-top: 1rpx solid var(--divider);
+}
+
+.product-call {
+  width: 70rpx;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  background: var(--bg);
+}
+
+.product-order {
+  flex: 1;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  background: var(--red);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+/* 预订弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+
+.modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 620rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  z-index: 201;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text);
+  display: block;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.order-product-name {
+  font-size: 30rpx;
+  color: var(--text);
+  display: block;
+  text-align: center;
+  font-weight: bold;
+}
+
+.order-product-price {
+  font-size: 36rpx;
+  color: var(--red);
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.form-group {
+  margin-bottom: 20rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: var(--text);
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.form-input {
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.modal-cancel {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #999;
+}
+
+.modal-submit {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: var(--red);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.order-notify-tip {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  text-align: center;
+  margin-top: 16rpx;
+}

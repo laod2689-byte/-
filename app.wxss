@@ -1,0 +1,96 @@
+/* ===== Design Token ===== */
+page {
+  --red: #B71C1C;
+  --gold: #C8A96E;
+  --bg: #F5F0E8;
+  --green: #4A6741;
+  --accent: #D4A017;
+  --text: #3E2723;
+  --white: #FFFFFF;
+  --light-gray: #E8E4DF;
+  --divider: #D7CCC8;
+  --card-red: #B71C1C;
+  --shadow: 0 4rpx 16rpx rgba(62, 39, 35, 0.08);
+
+  background-color: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== 通用工具类 ===== */
+.flex-row { display: flex; flex-direction: row; align-items: center; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.text-center { text-align: center; }
+.text-bold { font-weight: bold; }
+.text-red { color: var(--red); }
+.text-green { color: var(--green); }
+.text-gold { color: var(--accent); }
+.text-gray { color: #999; }
+.text-sm { font-size: 26rpx; }
+.text-lg { font-size: 36rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.p-20 { padding: 20rpx; }
+.p-30 { padding: 30rpx; }
+
+/* ===== 卡片样式 ===== */
+.card {
+  background: var(--white);
+  border-radius: 16rpx;
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  box-shadow: var(--shadow);
+}
+
+/* ===== 按钮样式 ===== */
+.btn-red {
+  background: var(--red);
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  margin: 20rpx 30rpx;
+}
+
+.btn-outline {
+  border: 2rpx solid var(--red);
+  color: var(--red);
+  background: #fff;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  margin: 0 30rpx;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  height: 1rpx;
+  background: var(--divider);
+  margin: 20rpx 0;
+}
+
+/* ===== 页面标题 ===== */
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--text);
+  padding: 30rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  padding: 60rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
